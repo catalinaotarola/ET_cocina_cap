@@ -18,9 +18,7 @@
 | Integrante | Rol principal en el proyecto |
 |---|---|
 | Catalina Otárola | App Android (pantallas, ViewModels, Retrofit), pruebas unitarias, firma del APK |
-| Catalina Reyes | Microservicios Spring Boot, base de datos, pruebas de endpoints, tablero Trello |
-
-Tablero Trello: `PEGAR AQUÍ EL LINK DEL TABLERO`
+| Catalina Reyes | Microservicios Spring Boot, base de datos, pruebas de endpoints|
 
 ---
 
@@ -102,7 +100,7 @@ Este repositorio es la **entrega del Examen Transversal**: presentación, APK fi
 
 ---
 
-## 🧭 Flujo de navegación
+##  Flujo de navegación
 
 Las pantallas en verde son las pestañas de la barra inferior.
 
@@ -377,8 +375,3 @@ mvnw.cmd spring-boot:run
 
 > La llave y sus claves están en el repositorio porque la evaluación lo pide. En un proyecto real nunca se suben.
 
----
-
-## 🎬 Video (opcional)
-
-`PEGAR AQUÍ EL LINK DEL VIDEO (máximo 120 segundos)`
