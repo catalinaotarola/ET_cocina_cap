@@ -1,0 +1,59 @@
+erDiagram
+    USUARIOS ||--o{ CUPONES : compra
+    USUARIOS ||--o{ FECHAS_ESPECIALES : registra
+    USUARIOS ||--o{ FAVORITOS : marca
+    USUARIOS ||--o{ ACTIVIDAD : genera
+    LOCALES ||--o{ PROMOCIONES : ofrece
+    LOCALES ||--o{ FAVORITOS : "es favorito"
+    PROMOCIONES ||--o{ CUPONES : genera
+    USUARIOS {
+        string correo PK
+        string nombre
+        string clave
+        long fechaConsentimiento
+        string preferencias
+    }
+    LOCALES {
+        int id PK
+        string nombre
+        string categoria
+        double latitud
+        double longitud
+    }
+    PROMOCIONES {
+        int id PK
+        int localId FK
+        string titulo
+        string dias
+        int horaInicio
+        int horaFin
+        int cuposDisponibles
+        int precioTicket
+        boolean bajaDemanda
+    }
+    CUPONES {
+        long id PK
+        string correoUsuario FK
+        int promocionId FK
+        string codigo
+        string estado
+        long venceReserva
+    }
+    FECHAS_ESPECIALES {
+        long id PK
+        string correoUsuario FK
+        string nombre
+        int dia
+        int mes
+    }
+    FAVORITOS {
+        string correoUsuario PK
+        int localId PK
+    }
+    ACTIVIDAD {
+        long id PK
+        string correoUsuario FK
+        string tipo
+        string valor
+        long fecha
+    }

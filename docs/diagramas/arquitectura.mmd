@@ -1,0 +1,14 @@
+flowchart LR
+    subgraph APP["App Android · Kotlin + Jetpack Compose"]
+        UI["Pantallas<br/>Compose + Material 3"] --> VM["ViewModels<br/>StateFlow + UiState"]
+        VM --> REPO["Repositorios"]
+        REPO --> ROOM[("Room<br/>7 tablas")]
+        REPO --> DS[("DataStore<br/>sesión")]
+        REPO --> RF["Retrofit + OkHttp + Gson"]
+    end
+    RF -->|"HTTP :8081"| MSC["ms-catalogo<br/>Spring Boot"]
+    RF -->|"HTTP :8082"| MSR["ms-resenas<br/>Spring Boot"]
+    RF -->|"HTTPS"| OM["Open-Meteo<br/>API externa de clima"]
+    MSR -->|"RestClient"| MSC
+    MSC --> DBC[("H2 / MySQL<br/>catálogo")]
+    MSR --> DBR[("H2 / MySQL<br/>reseñas")]

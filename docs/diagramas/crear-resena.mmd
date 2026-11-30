@@ -1,0 +1,22 @@
+sequenceDiagram
+    actor U as Usuaria
+    participant P as DetalleScreen
+    participant VM as ResenasViewModel
+    participant R as ResenasRepository
+    participant MR as ms-resenas
+    participant MC as ms-catalogo
+    U->>P: Escribe estrellas y comentario
+    P->>VM: guardar(...)
+    VM->>VM: validarResena()
+    VM->>R: publicar(...)
+    R->>MR: POST /api/resenas (X-Usuario)
+    MR->>MC: GET /api/locales (¿existe el local?)
+    MC-->>MR: lista de locales
+    MR->>MR: valida y guarda en H2
+    MR-->>R: 201 Created + reseña
+    R-->>VM: Resena
+    VM->>R: resenasDe(localId)
+    R->>MR: GET /api/locales/{id}/resenas
+    MR-->>R: 200 OK + lista
+    VM-->>P: UiState.Exito(lista)
+    P-->>U: Muestra la reseña marcada como suya

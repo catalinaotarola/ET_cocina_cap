@@ -1,0 +1,9 @@
+flowchart LR
+    A["Usuaria toca<br/>Comprar ticket"] --> B{"¿Promoción existe,<br/>vigente, con cupos<br/>y no comprada?"}
+    B -->|"No"| X["Mensaje de error"]
+    B -->|"Sí"| C["Genera código<br/>CC-XXXX-00<br/>reserva 48 h"]
+    C --> D["Mis cupones<br/>QR + copiar código"]
+    D --> E["Local escanea QR<br/>en su panel"]
+    E --> F{"7 reglas:<br/>existe, es del local,<br/>no usado, vigente,<br/>día y horario"}
+    F -->|"No"| Y["Mensaje con<br/>la regla que falló"]
+    F -->|"Sí"| G["Cupón USADO<br/>beneficio entregado"]

@@ -1,0 +1,24 @@
+flowchart TD
+    LOGIN["Login"] -->|"Crear una cuenta"| REGISTRO["Registro"]
+    LOGIN -->|"¿Olvidaste tu clave?"| RECUPERAR["Recuperar clave"]
+    LOGIN -->|"¿Tienes un local?"| PANEL["Panel del local"]
+    LOGIN -->|"Ingresar"| INICIO
+    REGISTRO -->|"Ver política"| POLITICA["Política de privacidad"]
+    REGISTRO -->|"Cuenta creada"| PREF["Preferencias"]
+    PREF -->|"Guardar"| INICIO
+    PANEL -->|"Nueva / editar"| FORM["Formulario de promoción"]
+
+    INICIO["Inicio · pestaña"] -.->|"barra inferior"| CERCA["Cerca de ti · pestaña"]
+    INICIO -.->|"barra inferior"| CUPONES["Mis cupones · pestaña"]
+    INICIO -.->|"barra inferior"| PERFIL["Perfil · pestaña"]
+
+    INICIO -->|"Tocar promoción o destacado"| DETALLE["Detalle del local<br/>promoción + reseñas"]
+    CERCA -->|"Tocar local"| DETALLE
+    DETALLE -->|"Comprar ticket"| CUPON["Cupón con QR"]
+    CUPONES -->|"Tocar cupón"| CUPON
+    PERFIL -->|"Editar preferencias"| PREF
+    PERFIL -->|"Agregar fecha"| FECHA["Nueva fecha especial"]
+    PERFIL -->|"Cerrar sesión"| SALIR["Vuelve a Login"]
+
+    classDef tab fill:#d9f2e6,stroke:#2e7d5b
+    class INICIO,CERCA,CUPONES,PERFIL tab
